@@ -1,0 +1,9 @@
+@Test
+void stripsTitleBeforeSaving() {
+    when(repository.save(any(Task.class)))
+        .thenReturn(new Task("Write tests"));
+
+    TaskView result = service.create("  Write tests  ");
+
+    assertEquals("Write tests", result.title());
+}
